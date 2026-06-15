@@ -204,6 +204,9 @@ export class AuthService {
       try {
         google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
+          // Use FedCM so One Tap works without third-party cookies (which
+          // Chrome/Incognito block by default), avoiding the login timeout.
+          use_fedcm_for_prompt: true,
           callback: (response: any) => {
             clearTimeout(loginTimeout);
             const idToken = response.credential;
